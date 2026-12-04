@@ -62,7 +62,7 @@
     <p class="lead">Шановні прийомні батьки та батьки-вихователі! Щодня ви берете на себе велику відповідальність — виховуєте дітей, даруєте їм турботу, підтримку й відчуття безпеки. Навіть найсильніші люди втомлюються і потребують відпочинку та відновлення.</p>
     <p>Анкета допоможе дослідити емоційний стан і потреби прийомних родин та підготувати рекомендації для розвитку системи підтримки. Окремо можна подати заявку на безоплатну програму психоемоційного відновлення — ресурсний ретрит.</p>
     <div class="anketa-meta" aria-label="Коротко про анкету">
-      <span>15–20 хвилин</span><span>Конфіденційно</span><span>Згода + 5 розділів</span><span>до 3 грудня</span>
+      <span>15–20 хвилин</span><span>Конфіденційно</span><span>Згода + 5 розділів</span>
     </div>
     <details class="anketa-details">
       <summary>Як використовуватимуться ваші відповіді</summary>
@@ -74,7 +74,6 @@
     </details>
   </div>
 
-  <p class="deadline">Анкети приймаємо <b>до 3 грудня 2026 року включно</b></p>
 
   <p class="formnote" id="vzhe-nadislano" hidden>Ви вже надсилали цю анкету <b id="koly-nadislano"></b>. Заповнити ще раз можна — ми врахуємо останню версію. А якщо анкету подає другий із подружжя, просто заповнюйте як зазвичай.</p>
 
@@ -101,12 +100,13 @@
       <div class="q" style="margin-top:16px" role="group" aria-labelledby="qg1">
         <span class="qlabel" id="qg1">Бажаєте одночасно подати заявку на участь у ресурсному ретриті? <span class="req">*</span></span>
         <p class="hint">Програма передбачає участь у восьми дводенних ретритах протягом року. Кожен ретрит проходить у вихідні, а участь передбачена в усіх восьми зустрічах.</p>
+        <p class="hint retreat-closed"><b>Набір на ретрити завершено.</b> Дякуємо всім, хто подав заявку! Анкету для дослідження можна й далі заповнити.</p>
         <div class="opts row">
-          <label class="opt"><input type="radio" name="wants_retreat" value="так" required> Так, подаю заявку на ретрит</label>
-          <label class="opt"><input type="radio" name="wants_retreat" value="ні"> Ні, беру участь лише в дослідженні</label>
+          <label class="opt opt-disabled" aria-disabled="true"><input type="radio" name="wants_retreat" value="так" disabled> Так, подаю заявку на ретрит</label>
+          <label class="opt"><input type="radio" name="wants_retreat" value="ні" required checked> Ні, беру участь лише в дослідженні</label>
         </div>
       </div>
-      <div class="q" role="group" aria-labelledby="qg1a">
+      <div class="q" role="group" aria-labelledby="qg1a" hidden>
         <span class="qlabel" id="qg1a">Чи маєте ви з ким залишити дітей на час ретриту?</span>
         <div class="opts row">
           <label class="opt"><input type="radio" name="retreat_childcare" value="Так"> Так</label>
@@ -553,6 +553,11 @@
   // (кнопка «назад», автозаповнення, відновлення вкладки) — тоді події change не було,
   // блок лишався прихованим, а анкета йшла без відповідей про ретрит
   function syncB6() {
+    // набір на ретрити закрито: «Так» вимкнено, браузер не має відновити його вибір
+    var ny = document.querySelector('input[name="wants_retreat"][value="так"]');
+    if (ny) { ny.checked = false; ny.disabled = true; }
+    var nn = document.querySelector('input[name="wants_retreat"][value="ні"]');
+    if (nn && !nn.checked) nn.checked = true;
     var yes = b6visible();
     b6.style.display = yes ? 'block' : 'none';
     setReq(yes);
